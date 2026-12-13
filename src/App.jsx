@@ -57,11 +57,15 @@ function render_chips(options, selectedId, onPick, immersive) {
   ))
 }
 
+function wants_less_motion() {
+  return matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
 // Confetti only fires on a streak milestone or the moment a card gets
 // promoted to a new Leitner box - a burst that always means "you actually
 // learned something" instead of firing on every single correct tap.
 function burst() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (wants_less_motion()) return
   const colors = ['#6b4bd6', '#3d2e5c', '#1c6b45', '#b02a4f', '#b35c00', '#d3cfe0']
   const cx = innerWidth / 2, cy = innerHeight * 0.42
   for (let i = 0; i < 26; i++) {
@@ -113,7 +117,7 @@ export default function App() {
   const cardRef = useRef(null)
 
   function feedbackMotion(ok) {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !cardRef.current) return
+    if (wants_less_motion() || !cardRef.current) return
     if (ok) animate(cardRef.current, { scale: [1, 1.035, 1] }, { duration: 0.45, type: 'spring', bounce: 0.55 })
     else animate(cardRef.current, { x: [0, -11, 9, -6, 4, 0] }, { duration: 0.45 })
   }
@@ -135,7 +139,7 @@ export default function App() {
       setRight((r) => r + 1)
       const ns = streak + 1
       setStreak(ns)
-      const milestone = ns > 0 && ns % 5 === 0
+      const milestone = ns % 5 === 0
       if (milestone || promoted) burst()
       if (ns > best) {
         setBest(ns)
