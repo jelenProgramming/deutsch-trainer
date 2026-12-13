@@ -285,7 +285,7 @@ export default function App() {
                     <div className="diff__row">
                       <span className="diff__tag">You</span>
                       <span className="diff__word">
-                        {diff.prefix}<span className="diff__bad">{diff.typedMiddle || '(nichts)'}</span>
+                        {diff.prefix}<span className="diff__bad">{diff.typedMiddle || '(nichts)'}</span>{diff.suffix}
                       </span>
                     </div>
                     <div className="diff__row">
