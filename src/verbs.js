@@ -36,8 +36,6 @@ export const VERBS = [
 // else takes haben. Each card asks only for the finite auxiliary that goes
 // with the participle - that's the part learners actually get wrong, not
 // the participle itself.
-export const PERFEKT_PRONOUNS = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie']
-
 const HABEN_FORMS = ['habe', 'hast', 'hat', 'haben', 'habt', 'haben']
 const SEIN_FORMS = ['bin', 'bist', 'ist', 'sind', 'seid', 'sind']
 
@@ -65,7 +63,7 @@ export const PERFEKT_VERBS = [
 ]
 
 export function pronounFor(card) {
-  return card.tense === 'perfekt' ? PERFEKT_PRONOUNS[card.idx] : PRONOUNS[card.idx]
+  return PRONOUNS[card.idx] //same six pronouns in both tenses, HABEN_FORMS/SEIN_FORMS use the same order
 }
 
 export function expectedFor(card) {
