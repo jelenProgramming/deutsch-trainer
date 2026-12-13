@@ -74,6 +74,7 @@ export function expectedFor(card) {
 export function normalize(s) {
   return s
     .trim()
+    .replace(/\s+/g, ' ') //"rufe  an" is still right
     .toLowerCase()
     .replace(/ä/g, 'ae')
     .replace(/ö/g, 'oe')

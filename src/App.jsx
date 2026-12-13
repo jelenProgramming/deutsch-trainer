@@ -151,7 +151,7 @@ export default function App() {
     try { localStorage.setItem('dt_immersive', next ? '1' : '0') } catch { /* storage blocked, the choice just won't survive a reload */ }
   }
 
-  const diff = checked && !correct ? charDiff(answer.trim(), expected) : null
+  const diff = checked && !correct ? charDiff(answer.trim().toLowerCase(), expected) : null //case doesn't count in the check, so not in the diff either
 
   return (
     <div className="app">
