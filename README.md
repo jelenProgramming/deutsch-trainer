@@ -1,5 +1,7 @@
 # Konjugator - German Verb Trainer
 
+**Live:** https://deutsch-trainer-orcin.vercel.app
+
 A conjugation drill for German, built around how spaced repetition and
 error patterns actually work rather than a static flashcard loop. You get
 a pronoun and a verb, you type the form, it checks instantly and shows you
@@ -65,6 +67,11 @@ haben/sein set (infinitive, auxiliary, and participle). Answers are
 checked leniently - `ae`/`oe`/`ue`/`ss` are accepted in place of umlauts
 and ß, since the point is testing the conjugation, not keyboard layout.
 
+## Stack
+
+React 18 + Vite, plain CSS, `motion` for the card pop/shake, `lucide-react` icons, IBM Plex via Fontsource.
+Deployed on Vercel as a static site.
+
 ## Run locally
 
 ```bash
@@ -88,3 +95,7 @@ npm run lint
 
 Static Vite build, no server-side pieces and no environment variables -
 deploy the `dist/` output anywhere that serves static files.
+
+## Sources
+
+- Leitner system: https://en.wikipedia.org/wiki/Leitner_system
