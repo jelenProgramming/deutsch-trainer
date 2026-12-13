@@ -44,6 +44,19 @@ function pickCard(tense, group, boxes) {
   return { tense, verb, idx, id: idOf(verb) }
 }
 
+function render_chips(options, selectedId, onPick, immersive) {
+  return options.map((option) => (
+    <button
+      key={option.id}
+      className={`chip ${selectedId === option.id ? 'chip--on' : ''}`}
+      onClick={() => onPick(option.id)}
+    >
+      <span className="chip-de">{option.de}</span>
+      {!immersive && <span className="chip-en">{option.en}</span>}
+    </button>
+  ))
+}
+
 // Confetti only fires on a streak milestone or the moment a card gets
 // promoted to a new Leitner box - a burst that always means "you actually
 // learned something" instead of firing on every single correct tap.
@@ -192,32 +205,10 @@ export default function App() {
       </header>
 
       <div className="groups">
-        {TENSES.map((t) => (
-          <button
-            key={t.id}
-            className={`chip ${tense === t.id ? 'chip--on' : ''}`}
-            onClick={() => changeTense(t.id)}
-          >
-            <span className="chip-de">{t.de}</span>
-            {!immersive && <span className="chip-en">{t.en}</span>}
-          </button>
-        ))}
+        {render_chips(TENSES, tense, changeTense, immersive)}
       </div>
 
-      {tense === 'praesens' && (
-        <div className="groups">
-          {GROUPS.map((g) => (
-            <button
-              key={g.id}
-              className={`chip ${group === g.id ? 'chip--on' : ''}`}
-              onClick={() => changeGroup(g.id)}
-            >
-              <span className="chip-de">{g.de}</span>
-              {!immersive && <span className="chip-en">{g.en}</span>}
-            </button>
-          ))}
-        </div>
-      )}
+      {tense === 'praesens' && <div className="groups">{render_chips(GROUPS, group, changeGroup, immersive)}</div>}
 
       <main ref={cardRef} className={`card ${checked ? (correct ? 'card--ok' : 'card--no') : ''}`}>
         <div className="prompt">
