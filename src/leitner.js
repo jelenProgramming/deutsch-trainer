@@ -1,32 +1,29 @@
-// Leitner-box spaced repetition: 5 boxes, box 1 = drilled most often, box 5
-// = drilled least. A card is identified by tense + infinitive (the pronoun
-// shown alongside it is randomised separately and doesn't affect scheduling
-// - "kennst du fahren" is one fact, not six). Correct answers promote a card
-// one box up; wrong answers send it straight back to box 1. Picking a card
-// is a weighted draw favouring low boxes, so weak verbs resurface far more
-// often than ones already mastered.
+// Leitner boxes: every verb sits in box 1-5. Box 1 comes up the most, box 5 the least.
+// Right answer = one box up, wrong answer = straight back to box 1.
+// boxes is a plain object { 'praesens:fahren': 3, ... }, a verb that isn't in it yet is in box 1.
 const STORAGE_KEY = 'dt_leitner_v1'
 const BOX_COUNT = 5
-const BOX_WEIGHTS = [10, 6, 3, 2, 1] // index 0 = box 1 ... index 4 = box 5
+const BOX_WEIGHTS = [10, 6, 3, 2, 1] //box 1 is 10x more likely to come up than box 5
 
-export function cardId(tense, verbInf) {
-  return `${tense}:${verbInf}`
+export function cardId(tense, inf) {
+  return tense + ':' + inf //only tense + verb, the pronoun is random, "do you know fahren" is one fact, not six
 }
 
-export function loadLeitnerState() {
+export function loadBoxes() {
   try {
-    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY))
-    return raw && typeof raw === 'object' ? raw : {}
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
+    if (saved && typeof saved === 'object') return saved
   } catch {
-    return {}
+    //broken JSON or storage blocked, just start fresh
   }
+  return {}
 }
 
-function save(boxes) {
+function saveBoxes(boxes) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(boxes))
   } catch {
-    // private mode / quota exceeded - keep going with in-memory state
+    //private mode / quota full, the boxes still work in memory until reload
   }
 }
 
@@ -34,33 +31,30 @@ export function boxOf(boxes, id) {
   return boxes[id] || 1
 }
 
-export function promote(boxes, id) {
-  const next = { ...boxes, [id]: Math.min(BOX_COUNT, boxOf(boxes, id) + 1) }
-  save(next)
-  return next
+export function moveCard(boxes, id, correct) {
+  const newBoxes = { ...boxes } //copy, React only re-renders if it gets a new object
+  if (correct) newBoxes[id] = Math.min(boxOf(boxes, id) + 1, BOX_COUNT)
+  else newBoxes[id] = 1
+  saveBoxes(newBoxes)
+  return newBoxes
 }
 
-export function demote(boxes, id) {
-  const next = { ...boxes, [id]: 1 }
-  save(next)
-  return next
-}
+// weighted random pick, imagine every verb gets a slice of a line as long as its weight
+// (box 1 = 10, box 5 = 1), then I throw a random point on the line and see whose slice it hit
+export function pickVerb(boxes, tense, verbs) {
+  let total = 0
+  for (const verb of verbs) total += BOX_WEIGHTS[boxOf(boxes, cardId(tense, verb.inf)) - 1]
 
-// Weighted random pick: each candidate's weight comes from its current box,
-// so cards in low boxes (new or recently missed) come up far more often.
-export function pickWeighted(boxes, candidates, idOf) {
-  const weights = candidates.map((c) => BOX_WEIGHTS[boxOf(boxes, idOf(c)) - 1])
-  const total = weights.reduce((a, b) => a + b, 0)
   let roll = Math.random() * total
-  for (let i = 0; i < candidates.length; i++) {
-    roll -= weights[i]
-    if (roll <= 0) return candidates[i]
+  for (const verb of verbs) {
+    roll -= BOX_WEIGHTS[boxOf(boxes, cardId(tense, verb.inf)) - 1]
+    if (roll <= 0) return verb
   }
-  return candidates[candidates.length - 1]
+  return verbs[verbs.length - 1] //only reached on float rounding, roll can stay a hair above 0
 }
 
-export function boxDistribution(boxes, candidates, idOf) {
-  const counts = [0, 0, 0, 0, 0]
-  for (const c of candidates) counts[boxOf(boxes, idOf(c)) - 1]++
+export function countBoxes(boxes, tense, verbs) {
+  const counts = [0, 0, 0, 0, 0] //how many verbs are in box 1..5
+  for (const verb of verbs) counts[boxOf(boxes, cardId(tense, verb.inf)) - 1]++
   return counts
 }

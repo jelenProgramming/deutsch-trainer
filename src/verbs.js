@@ -36,8 +36,6 @@ export const VERBS = [
 // else takes haben. Each card asks only for the finite auxiliary that goes
 // with the participle - that's the part learners actually get wrong, not
 // the participle itself.
-export const PERFEKT_PRONOUNS = ['ich', 'du', 'er/sie/es', 'wir', 'ihr', 'sie/Sie']
-
 const HABEN_FORMS = ['habe', 'hast', 'hat', 'haben', 'habt', 'haben']
 const SEIN_FORMS = ['bin', 'bist', 'ist', 'sind', 'seid', 'sind']
 
@@ -64,20 +62,14 @@ export const PERFEKT_VERBS = [
   { inf: 'spielen', en: 'to play', aux: 'haben', partizip: 'gespielt' },
 ]
 
-export function pronounFor(card) {
-  return card.tense === 'perfekt' ? PERFEKT_PRONOUNS[card.idx] : PRONOUNS[card.idx]
-}
-
 export function expectedFor(card) {
-  if (card.tense === 'perfekt') {
-    const forms = card.verb.aux === 'sein' ? SEIN_FORMS : HABEN_FORMS
-    return forms[card.idx]
-  }
-  return card.verb.forms[card.idx]
+  if (card.tense === 'praesens') return card.verb.forms[card.idx]
+  if (card.verb.aux === 'sein') return SEIN_FORMS[card.idx] //Perfekt only asks for the auxiliary, the participle is shown
+  return HABEN_FORMS[card.idx]
 }
 
-// Lenient compare: case-insensitive, accepts ae/oe/ue for umlauts and ss for ß.
-export function normalize(s) {
+// the point is the conjugation, not the keyboard layout, so "faehrt" counts for "fährt" and "weiss" for "weiß"
+function normalize(s) {
   return s
     .trim()
     .toLowerCase()
