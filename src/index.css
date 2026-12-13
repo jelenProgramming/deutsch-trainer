@@ -145,7 +145,7 @@ body {
 }
 .answer__input::placeholder { color: var(--subtle); font-size: 14px; }
 .answer__input:focus { border-color: var(--accent); }
-.answer__input:disabled { background: var(--surface-alt); color: var(--muted); }
+.answer__input:read-only { background: var(--surface-alt); color: var(--muted); }
 .answer__btn {
   width: 100%; border: 1px solid var(--accent); border-radius: 0; color: #fff; font-family: inherit; font-weight: 600;
   font-size: 15px; padding: 15px; cursor: pointer;

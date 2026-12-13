@@ -249,7 +249,7 @@ export default function App() {
             autoFocus
             spellCheck={false}
             autoComplete="off"
-            disabled={checked}
+            readOnly={checked} //disabled would drop focus, then enter can't reach weiter
           />
           <button className="answer__btn" type="submit">
             {checked
