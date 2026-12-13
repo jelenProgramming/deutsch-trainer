@@ -19,8 +19,16 @@ const TENSES = [
   { id: 'perfekt',  de: 'Perfekt (haben/sein)', en: 'Perfect (haben/sein)' },
 ]
 
+function read_stored(key) {
+  try { return localStorage.getItem(key) } catch { return null }
+}
+
+function store(key, value) {
+  try { localStorage.setItem(key, value) } catch { /* storage blocked, it just won't survive a reload */ }
+}
+
 function loadBest() {
-  try { return Number(localStorage.getItem('dt_best_streak')) || 0 } catch { return 0 }
+  return Number(read_stored('dt_best_streak')) || 0
 }
 
 function poolFor(tense, group) {
@@ -72,9 +80,7 @@ export default function App() {
   const [best, setBest] = useState(loadBest)
   const [seen, setSeen] = useState(0)
   const [right, setRight] = useState(0)
-  const [immersive, setImmersive] = useState(() => {
-    try { return localStorage.getItem('dt_immersive') === '1' } catch { return false }
-  })
+  const [immersive, setImmersive] = useState(() => read_stored('dt_immersive') === '1')
 
   const expected = expectedFor(card)
   const pronoun = pronounFor(card)
@@ -120,7 +126,7 @@ export default function App() {
       if (milestone || promoted) burst()
       if (ns > best) {
         setBest(ns)
-        try { localStorage.setItem('dt_best_streak', String(ns)) } catch { /* storage blocked, the streak just won't survive a reload */ }
+        store('dt_best_streak', String(ns))
       }
     } else {
       setStreak(0)
@@ -148,7 +154,7 @@ export default function App() {
   // committing to it. Same state, same storage key as before.
   function setImmersion(next) {
     setImmersive(next)
-    try { localStorage.setItem('dt_immersive', next ? '1' : '0') } catch { /* storage blocked, the choice just won't survive a reload */ }
+    store('dt_immersive', next ? '1' : '0')
   }
 
   const diff = checked && !correct ? charDiff(answer.trim().toLowerCase(), expected) : null //case doesn't count in the check, so not in the diff either
