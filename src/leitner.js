@@ -1,10 +1,7 @@
-// Leitner-box spaced repetition: 5 boxes, box 1 = drilled most often, box 5
-// = drilled least. A card is identified by tense + infinitive (the pronoun
-// shown alongside it is randomised separately and doesn't affect scheduling
-// - "kennst du fahren" is one fact, not six). Correct answers promote a card
-// one box up; wrong answers send it straight back to box 1. Picking a card
-// is a weighted draw favouring low boxes, so weak verbs resurface far more
-// often than ones already mastered.
+// leitner boxes: 5 boxes, box 1 gets drilled most
+// card = tense + verb, the pronoun is random and doesn't count
+// right -> one box up, wrong -> back to box 1
+// weighted pick favours low boxes so weak verbs come back more often
 const STORAGE_KEY = 'dt_leitner_v1'
 const BOX_COUNT = 5
 const BOX_WEIGHTS = [10, 6, 3, 2, 1] // index 0 = box 1 ... index 4 = box 5

@@ -1,10 +1,6 @@
 import { Flame, Target, Layers } from 'lucide-react'
 
-// Accuracy is the one number that actually tells you how you're doing;
-// streak rewards sustained focus in a session. Both are shown at full
-// size. Box distribution is a compact bar showing how many cards have
-// been promoted out of box 1, since that's the real measure of progress
-// under a spaced-repetition scheme (raw "questions answered" isn't).
+// accuracy and streak shown big, the box bar shows how many cards left box 1
 export default function Stats({ streak, accuracy, boxCounts }) {
   const totalCards = boxCounts.reduce((a, b) => a + b, 0)
 

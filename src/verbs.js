@@ -31,11 +31,7 @@ export const VERBS = [
   { inf: 'fernsehen', en: 'to watch TV', group: 'separable', forms: ['sehe fern', 'siehst fern', 'sieht fern', 'sehen fern', 'seht fern', 'sehen fern'] },
 ]
 
-// Perfekt (present perfect) drill set, focused on the haben/sein auxiliary
-// choice: verbs of motion or change of state take sein, nearly everything
-// else takes haben. Each card asks only for the finite auxiliary that goes
-// with the participle - that's the part learners actually get wrong, not
-// the participle itself.
+// perfekt: only asks for the aux, motion/change of state takes sein, rest haben
 const HABEN_FORMS = ['habe', 'hast', 'hat', 'haben', 'habt', 'haben']
 const SEIN_FORMS = ['bin', 'bist', 'ist', 'sind', 'seid', 'sind']
 
