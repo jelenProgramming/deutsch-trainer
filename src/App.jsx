@@ -220,29 +220,18 @@ export default function App() {
         </div>
 
         <div className="prompt__verb">
-          {tense === 'perfekt' ? (
+          {tense === 'perfekt' && (
             <>
               <span className="verb-de">{card.verb.partizip}</span>
               <span className="verb-rule" aria-hidden="true" />
-              <span className="verb-de">{card.verb.inf}</span>
-              {!immersive && (
-                <>
-                  <span className="verb-sep">(</span>
-                  <span className="verb-en">{card.verb.en}</span>
-                  <span className="verb-sep">)</span>
-                </>
-              )}
             </>
-          ) : (
+          )}
+          <span className="verb-de">{card.verb.inf}</span>
+          {!immersive && (
             <>
-              <span className="verb-de">{card.verb.inf}</span>
-              {!immersive && (
-                <>
-                  <span className="verb-sep">(</span>
-                  <span className="verb-en">{card.verb.en}</span>
-                  <span className="verb-sep">)</span>
-                </>
-              )}
+              <span className="verb-sep">(</span>
+              <span className="verb-en">{card.verb.en}</span>
+              <span className="verb-sep">)</span>
             </>
           )}
         </div>
