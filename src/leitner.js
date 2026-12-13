@@ -10,15 +10,15 @@ const BOX_COUNT = 5
 const BOX_WEIGHTS = [10, 6, 3, 2, 1] // index 0 = box 1 ... index 4 = box 5
 
 export function cardId(tense, verbInf) {
-  return `${tense}:${verbInf}`
+  return `${tense}:${verbInf}` //e.g. "praesens:fahren"
 }
 
 export function loadLeitnerState() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY))
-    return raw && typeof raw === 'object' ? raw : {}
+    return raw && typeof raw === 'object' ? raw : {} //null on the first visit, all verbs start in box 1
   } catch {
-    return {}
+    return {} //broken JSON or storage blocked, just start fresh
   }
 }
 
@@ -31,17 +31,17 @@ function save(boxes) {
 }
 
 export function boxOf(boxes, id) {
-  return boxes[id] || 1
+  return boxes[id] || 1 //never answered = box 1, so I don't have to fill the object up front
 }
 
 export function promote(boxes, id) {
-  const next = { ...boxes, [id]: Math.min(BOX_COUNT, boxOf(boxes, id) + 1) }
+  const next = { ...boxes, [id]: Math.min(BOX_COUNT, boxOf(boxes, id) + 1) } //new object so React re-renders
   save(next)
   return next
 }
 
 export function demote(boxes, id) {
-  const next = { ...boxes, [id]: 1 }
+  const next = { ...boxes, [id]: 1 } //one miss and it's back to box 1, no matter how high it was
   save(next)
   return next
 }
@@ -51,16 +51,16 @@ export function demote(boxes, id) {
 export function pickWeighted(boxes, candidates, idOf) {
   const weights = candidates.map((c) => BOX_WEIGHTS[boxOf(boxes, idOf(c)) - 1])
   const total = weights.reduce((a, b) => a + b, 0)
-  let roll = Math.random() * total
+  let roll = Math.random() * total //each verb gets a slice as long as its weight, roll is a random point
   for (let i = 0; i < candidates.length; i++) {
-    roll -= weights[i]
+    roll -= weights[i] //walk the slices until the point lands in one
     if (roll <= 0) return candidates[i]
   }
-  return candidates[candidates.length - 1]
+  return candidates[candidates.length - 1] //only on float rounding, roll can stay a hair above 0
 }
 
 export function boxDistribution(boxes, candidates, idOf) {
-  const counts = [0, 0, 0, 0, 0]
+  const counts = [0, 0, 0, 0, 0] //how many verbs are in box 1..5, for the bar in Stats
   for (const c of candidates) counts[boxOf(boxes, idOf(c)) - 1]++
   return counts
 }
