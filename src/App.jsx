@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { animate } from 'motion'
 import { Check, ArrowRight } from 'lucide-react'
-import { VERBS, PERFEKT_VERBS, pronounFor, expectedFor, isCorrect } from './verbs'
+import { VERBS, PERFEKT_VERBS, PRAETERITUM_VERBS, pronounFor, expectedFor, isCorrect } from './verbs'
 import { cardId, loadLeitnerState, boxOf, promote, demote, pickWeighted, boxDistribution } from './leitner'
 import { charDiff } from './diff'
 import Stats from './components/Stats'
@@ -17,6 +17,7 @@ const GROUPS = [
 const TENSES = [
   { id: 'praesens', de: 'Präsens',           en: 'Present' },
   { id: 'perfekt',  de: 'Perfekt (haben/sein)', en: 'Perfect (haben/sein)' },
+  { id: 'praeteritum', de: 'Präteritum (Hilfs- und Modalverben)', en: 'Simple past (auxiliary and modal)' },
 ]
 
 function read_stored(key) {
@@ -33,6 +34,7 @@ function loadBest() {
 
 function poolFor(tense, group) {
   if (tense === 'perfekt') return PERFEKT_VERBS
+  if (tense === 'praeteritum') return PRAETERITUM_VERBS
   return group === 'all' ? VERBS : VERBS.filter((v) => v.group === group)
 }
 

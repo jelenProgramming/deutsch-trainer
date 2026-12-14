@@ -31,6 +31,19 @@ export const VERBS = [
   { inf: 'fernsehen', en: 'to watch TV', group: 'separable', forms: ['sehe fern', 'siehst fern', 'sieht fern', 'sehen fern', 'seht fern', 'sehen fern'] },
 ]
 
+// praeteritum: only aux and modal verbs, those are the ones still used in speech
+export const PRAETERITUM_VERBS = [
+  { inf: 'sein', en: 'to be', forms: ['war', 'warst', 'war', 'waren', 'wart', 'waren'] },
+  { inf: 'haben', en: 'to have', forms: ['hatte', 'hattest', 'hatte', 'hatten', 'hattet', 'hatten'] },
+  { inf: 'werden', en: 'to become', forms: ['wurde', 'wurdest', 'wurde', 'wurden', 'wurdet', 'wurden'] },
+  { inf: 'können', en: 'can / to be able', forms: ['konnte', 'konntest', 'konnte', 'konnten', 'konntet', 'konnten'] },
+  { inf: 'müssen', en: 'must / to have to', forms: ['musste', 'musstest', 'musste', 'mussten', 'musstet', 'mussten'] },
+  { inf: 'wollen', en: 'to want', forms: ['wollte', 'wolltest', 'wollte', 'wollten', 'wolltet', 'wollten'] },
+  { inf: 'sollen', en: 'should', forms: ['sollte', 'solltest', 'sollte', 'sollten', 'solltet', 'sollten'] },
+  { inf: 'dürfen', en: 'may / to be allowed', forms: ['durfte', 'durftest', 'durfte', 'durften', 'durftet', 'durften'] },
+  { inf: 'mögen', en: 'to like', forms: ['mochte', 'mochtest', 'mochte', 'mochten', 'mochtet', 'mochten'] },
+]
+
 // perfekt: only asks for the aux, motion/change of state takes sein, rest haben
 const HABEN_FORMS = ['habe', 'hast', 'hat', 'haben', 'habt', 'haben']
 const SEIN_FORMS = ['bin', 'bist', 'ist', 'sind', 'seid', 'sind']
@@ -59,7 +72,7 @@ export const PERFEKT_VERBS = [
 ]
 
 export function pronounFor(card) {
-  return PRONOUNS[card.idx] //same six pronouns in both tenses, HABEN_FORMS/SEIN_FORMS use the same order
+  return PRONOUNS[card.idx] //same six pronouns in every tense, HABEN_FORMS/SEIN_FORMS use the same order
 }
 
 export function expectedFor(card) {

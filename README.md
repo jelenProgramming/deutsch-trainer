@@ -16,6 +16,7 @@ lives in your browser.
   auxiliary choice - the single most common conjugation error for
   intermediate learners, and one that flashcard apps built around English
   speakers routinely skip.
+- **Präteritum** (simple past) for `sein`, `haben`, `werden` and the modal verbs.
 
 The header carries both gloss modes side by side - "DE + EN" and "Nur
 Deutsch" - so you can see what you are switching to. Pick "Nur Deutsch"
