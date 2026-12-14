@@ -71,7 +71,7 @@ and ß, since the point is testing the conjugation, not keyboard layout.
 
 ## Stack
 
-React 18 + Vite, plain CSS, `motion` for the card pop/shake, `lucide-react` icons, IBM Plex via Fontsource.
+React 18 + Vite, plain CSS, `motion` for the card pop/shake, `lucide-react` icons, system fonts (no downloads).
 Deployed on Vercel as a static site.
 
 ## Run locally
