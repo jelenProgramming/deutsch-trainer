@@ -1,4 +1,4 @@
-# Konjugator - German Verb Trainer
+# Konjugationstrainer - German Verb Trainer
 
 **Live:** https://deutsch-trainer-orcin.vercel.app
 
