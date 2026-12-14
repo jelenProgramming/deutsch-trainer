@@ -63,8 +63,9 @@ narrow enough to actually fix the specific gap instead of vaguely knowing
 ## Verb data
 
 All conjugations live in `src/verbs.js`: `VERBS` for Präsens (six forms
-each, ich/du/er-sie-es/wir/ihr/sie-Sie), `PERFEKT_VERBS` for the
-haben/sein set (infinitive, auxiliary, and participle). Answers are
+each, ich/du/er-sie-es/wir/ihr/sie-Sie), `PRAETERITUM_VERBS` for the
+simple past set, `PERFEKT_VERBS` for the haben/sein set (infinitive,
+auxiliary, and participle). Answers are
 checked leniently - `ae`/`oe`/`ue`/`ss` are accepted in place of umlauts
 and ß, since the point is testing the conjugation, not keyboard layout.
 
