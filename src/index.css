@@ -21,7 +21,6 @@
   --no-line: #eeb9c8;
   --flame: #b35c00;
   --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 }
 
 html { font-size: 16px; }
@@ -34,6 +33,7 @@ body {
   -webkit-font-smoothing: antialiased;
   background: var(--bg);
   overflow-x: hidden;
+  font-variant-numeric: tabular-nums; /* numbers line up without a monospace font */
 }
 
 .app {
@@ -115,7 +115,7 @@ body {
   font-size: clamp(2.4rem, 8vw, 3.6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1;
   color: var(--accent);
 }
-.prompt__blank { font-family: var(--font-mono); font-size: 22px; color: #b6afc9; letter-spacing: 0.08em; }
+.prompt__blank { font-size: 22px; color: #b6afc9; letter-spacing: 0.08em; }
 .prompt__verb { font-size: 15px; color: var(--muted); margin-bottom: 20px; }
 .verb-de { font-weight: 700; color: var(--ink); }
 .verb-sep { color: var(--subtle); margin: 0 2px; }
@@ -160,7 +160,7 @@ body {
 
 /* character diff, shown under a wrong answer */
 .diff { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--no-line); font-weight: 400; }
-.diff__row { display: flex; align-items: baseline; gap: 8px; font-family: var(--font-mono); font-size: 15px; }
+.diff__row { display: flex; align-items: baseline; gap: 8px; font-size: 15px; }
 .diff__row + .diff__row { margin-top: 3px; }
 .diff__tag { flex: 0 0 56px; font-family: var(--font-ui); font-size: 10px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--no-fg); }
 .diff__word { color: var(--ink); }
@@ -193,7 +193,7 @@ body {
   background: var(--surface-alt);
 }
 .boxbar__seg + .boxbar__seg { border-left: 1px solid var(--line); }
-.boxbar__count { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--accent); line-height: 1.2; }
+.boxbar__count { font-size: 12px; font-weight: 500; color: var(--accent); line-height: 1.2; }
 .boxbar__num { font-size: 9px; color: var(--subtle); }
 
 /* best streak line, understated - the headline numbers live in .stats */
