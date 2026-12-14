@@ -115,6 +115,7 @@ export default function App() {
   }
 
   const cardRef = useRef(null)
+  const inputRef = useRef(null)
 
   function feedbackMotion(ok) {
     if (wants_less_motion() || !cardRef.current) return
@@ -124,7 +125,15 @@ export default function App() {
 
   function check() {
     if (!answer.trim()) return
-    const ok = isCorrect(answer, expected)
+    score(isCorrect(answer, expected))
+  }
+
+  function giveUp() {
+    score(false) //counts as a miss so the verb drops to box 1 and comes back soon
+    inputRef.current?.focus() //the button disappears, enter has to reach weiter
+  }
+
+  function score(ok) {
     setChecked(true)
     setCorrect(ok)
     feedbackMotion(ok)
@@ -174,7 +183,7 @@ export default function App() {
     store('dt_immersive', next ? '1' : '0')
   }
 
-  const diff = checked && !correct ? charDiff(answer.trim().toLowerCase(), expected) : null //case doesn't count in the check, so not in the diff either
+  const diff = checked && !correct && answer.trim() ? charDiff(answer.trim().toLowerCase(), expected) : null //case doesn't count in the check, so not in the diff either
 
   return (
     <div className="app">
@@ -239,6 +248,7 @@ export default function App() {
 
         <form onSubmit={onSubmit} className="answer">
           <input
+            ref={inputRef}
             className="answer__input"
             value={answer}
             onChange={(e) => setAnswer(e.target.value)}
@@ -258,6 +268,11 @@ export default function App() {
               : <><Check className="btn-ico" aria-hidden="true" /><span className="btn-de">Prüfen</span>{!immersive && <span className="btn-en">Check</span>}</>
             }
           </button>
+          {!checked && (
+            <button className="answer__skip" type="button" onClick={giveUp}>
+              <span className="btn-de">Weiß ich nicht</span>{!immersive && <span className="btn-en">Show answer</span>}
+            </button>
+          )}
         </form>
 
         {checked && (

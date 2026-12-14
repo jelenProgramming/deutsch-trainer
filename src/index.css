@@ -154,6 +154,11 @@ body {
   transition: background 0.16s, border-color 0.16s;
 }
 .answer__btn:hover { background: var(--ink); border-color: var(--ink); }
+.answer__skip {
+  align-self: flex-start; border: 0; background: none; padding: 4px 0; cursor: pointer;
+  color: var(--ink); font-family: inherit; font-size: 15px; display: flex; gap: 9px;
+  text-decoration: underline; text-underline-offset: 3px;
+}
 .btn-de { font-weight: 700; }
 .btn-en { font-weight: 400; opacity: 0.82; font-size: 13px; }
 .btn-ico { width: 17px; height: 17px; stroke-width: 2.4; }
@@ -215,6 +220,7 @@ body {
 
 .answer__input:focus-visible,
 .answer__btn:focus-visible,
+.answer__skip:focus-visible,
 .chip:focus-visible,
 .lang__opt:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
