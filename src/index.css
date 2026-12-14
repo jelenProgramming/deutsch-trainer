@@ -1,15 +1,4 @@
-/* self-hosted fonts, no CDN. two families only: IBM Plex Sans for text,
-   IBM Plex Mono for anything the learner reads character by character.
-   these are the full weight files, not fontsource's per-subset ones: only
-   the full files carry unicode-range, and stacking the per-subset files
-   without it makes the last @font-face win for every character. umlauts and
-   the eszett sit in latin (U+00C0-00FF), latin-ext covers the rest; the
-   browser fetches a subset only when a glyph actually falls in its range. */
-@import '@fontsource/ibm-plex-sans/400.css';
-@import '@fontsource/ibm-plex-sans/600.css';
-@import '@fontsource/ibm-plex-sans/700.css';
-@import '@fontsource/ibm-plex-mono/500.css';
-
+/* system fonts: they all carry umlauts and ß, nothing to download */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 /* flat editorial surfaces: solid fills, hairline rules, square corners.
@@ -31,8 +20,8 @@
   --no-bg: #fceef2;
   --no-line: #eeb9c8;
   --flame: #b35c00;
-  --font-ui: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 }
 
 html { font-size: 16px; }
